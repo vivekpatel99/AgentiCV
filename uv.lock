@@ -9,7 +9,7 @@ resolution-markers = [
 [[package]]
 name = "agenticv"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "arxiv" },
     { name = "beautifulsoup4" },
@@ -39,6 +39,7 @@ dependencies = [
     { name = "notebook" },
     { name = "openai" },
     { name = "pre-commit" },
+    { name = "pydantic" },
     { name = "pymupdf" },
     { name = "pytest" },
     { name = "python-box" },
@@ -96,6 +97,7 @@ requires-dist = [
     { name = "notebook", specifier = ">=7.4.4" },
     { name = "openai", specifier = ">=1.61.0" },
     { name = "pre-commit", specifier = ">=4.2.0" },
+    { name = "pydantic", extras = ["mypy"], specifier = ">=2.11.7" },
     { name = "pymupdf", specifier = ">=1.25.3" },
     { name = "pytest" },
     { name = "python-box", specifier = ">=7.3.2" },
@@ -107,7 +109,6 @@ requires-dist = [
     { name = "trustcall", specifier = ">=0.0.39" },
     { name = "xmltodict", specifier = ">=0.14.2" },
 ]
-provides-extras = ["dev"]
 
 [package.metadata.requires-dev]
 dev = [

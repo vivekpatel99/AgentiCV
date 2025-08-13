@@ -29,12 +29,14 @@ class SearchAPI(Enum):
 class Defaults(Enum):
     """all Defaults settings."""
 
-    CLARIFICATION_MODEL = SONAR_PRO
-    COMPRESSION_MODEL = SONAR
-    RESEARCH_MODEL = GEMINI_2_0_FLASH
-    SUMMARIZATION_MODEL = GEMINI_2_0_FLASH
-    FINAL_REPORT_GENERATION_MODEL = SONAR
-    MCP_TOOL_MANAGER_MODEL = GEMINI_2_0_FLASH
+    INFO_FETCH_MODEL = GEMINI_2_0_FLASH
+    DATA_MATCHING_MODEL = SONAR_PRO
+    STRATEGY_PLANNING_MODEL = SONAR
+    COVERLETTER_GENERATION_MODEL = SONAR
+    CV_GENERATION_MODEL = SONAR
+    EVALUATION_MODEL = SONAR
+    FINAL_EVALUATION_MODEL = GEMINI_2_0_FLASH
+    FILE_GENERATION_MODEL = GEMINI_2_0_FLASH  # use MCP to generate files
 
     SEARCH_API = SearchAPI.TAVILY
 
@@ -42,58 +44,64 @@ class Defaults(Enum):
 class Configuration(BaseModel):
     """Configuration for the Agent/App."""
 
-    # --- Clarification Model ---------------------------------------------------------------------
-    clarification_model: str = Field(
-        default=Defaults.CLARIFICATION_MODEL.value,
+    @staticmethod
+    def max_token_config(
+        max_tokens: int, default: int = 10_000, description: str | None = None
+    ) -> Any:
+        return Field(
+            default=max_tokens,
+            metadata={
+                "x_oap_ui_config": {
+                    "type": "number",
+                    "default": default,
+                    "description": description or "Maximum output tokens for the model",
+                },
+            },
+        )
+
+    @staticmethod
+    def max_structured_output_tries_config(
+        max_tries: int, default: int = 3, description: str | None = None
+    ) -> Any:
+        return Field(
+            default=max_tries,
+            metadata={
+                "x_oap_ui_config": {
+                    "type": "number",
+                    "default": default,
+                    "min": 1,
+                    "max": 10,
+                    "description": description
+                    or "Maximum number of retries for structured output calls from models",
+                },
+            },
+        )
+
+    # --- SearchWeb Model ---------------------------------------------------------------------
+    info_fetch_model: str = Field(
+        default=Defaults.INFO_FETCH_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": Defaults.CLARIFICATION_MODEL.value,
-                "description": "Model for conducting research. NOTE: Make sure your Researcher Model supports the selected search API.",
+                "default": Defaults.INFO_FETCH_MODEL.value,
+                "description": "Model for fetching information from the web. NOTE: Make sure your Info Fetch Model supports the selected search API.",
             },
         },
     )
-    clarification_model_max_tokens: int = Field(
-        default=10_000,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 10_000,
-                "description": "Maximum output tokens for research model",
-            },
-        },
-    )
-    clarification_attempts: int = Field(
-        default=3,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 3,
-                "description": "How many times to attempt clarification by the model before giving up",
-            },
-        },
-    )
-    # --- Research Model --------------------------------------------------------------------------
-    research_model: str = Field(
-        default=Defaults.RESEARCH_MODEL.value,
+    info_fetch_model_max_tokens: int = max_token_config(10_000)
+
+    # --- Data matching Model --------------------------------------------------------------------------
+    data_matching_model: str = Field(
+        default=Defaults.DATA_MATCHING_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
                 "default": "openai:gpt-4.1",
-                "description": "Model for conducting research. NOTE: Make sure your Researcher Model supports the selected search API.",
+                "description": "Model will compare/match data from the web with CV data",
             },
         },
     )
-    research_model_max_tokens: int = Field(
-        default=10_000,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 10_000,
-                "description": "Maximum output tokens for research model",
-            },
-        },
-    )
+    data_matching_model_max_tokens: int = max_token_config(10_000)
     search_api: SearchAPI = Field(
         default=Defaults.SEARCH_API.value,
         metadata={
@@ -112,160 +120,88 @@ class Configuration(BaseModel):
             },
         },
     )
-    max_concurrent_research_units: int = Field(
-        default=3,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "slider",
-                "default": 3,
-                "min": 1,
-                "max": 20,
-                "description": "Maximum number of research units to run concurrently. This will allow the researcher to use multiple sub-agents to conduct research. Note: with more concurrency, you may run into rate limits.",
-            },
-        },
-    )
-    max_research_iterations: int = Field(
-        default=3,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "slider",
-                "default": 3,
-                "min": 1,
-                "max": 10,
-                "step": 1,
-                "description": "Maximum number of research iterations for the Research Supervisor. This is the number of times the Research Supervisor will reflect on the research and ask follow-up questions.",
-            },
-        },
-    )
-    max_react_tool_calls: int = Field(
-        default=5,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "slider",
-                "default": 5,
-                "min": 1,
-                "max": 30,
-                "step": 1,
-                "description": "Maximum number of tool calling iterations to make in a single researcher step.",
-            },
-        },
-    )
-    # --- Compression Model --------------------------------------------------------------------------
-    compression_model: str = Field(
-        default=Defaults.COMPRESSION_MODEL.value,
+    # --- Strategy Planning Model --------------------------------------------------------------------------
+    strategy_planning_model: str = Field(
+        default=Defaults.STRATEGY_PLANNING_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": Defaults.COMPRESSION_MODEL.value,
-                "description": "Model for compressing research findings from sub-agents. NOTE: Make sure your Compression Model supports the selected search API.",
+                "default": Defaults.STRATEGY_PLANNING_MODEL.value,
+                "description": "Model for planning strategies for adapting CV and cover letter to job requirements",
             },
         },
     )
-    compression_model_max_tokens: int = Field(
-        default=10_000,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 10_000,
-                "description": "Maximum output tokens for compression model",
-            },
-        },
-    )
-    compression_attempts: int = Field(
-        default=3,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 3,
-                "description": "How many times to attempt compression by the compression model before giving up",
-            },
-        },
-    )
-    # --- Summarization Model --------------------------------------------------------------------------
-    summarization_model: str = Field(
-        default=Defaults.SUMMARIZATION_MODEL.value,
+    strategy_planning_model_max_tokens: int = max_token_config(10_000)
+
+    # --- Cover Letter Generation Model -----------------------------------------------------------------
+    cover_letter_generation_model: str = Field(
+        default=Defaults.COVERLETTER_GENERATION_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": Defaults.SUMMARIZATION_MODEL.value,
+                "default": Defaults.COVERLETTER_GENERATION_MODEL.value,
                 "description": "Model for summarizing research results from Tavily search results",
             },
         },
     )
-    summarization_model_max_tokens: int = Field(
-        default=10_000,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 8192,
-                "description": "Maximum output tokens for summarization model",
-            },
-        },
-    )
-    max_structured_output_retries: int = Field(
-        default=3,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 3,
-                "min": 1,
-                "max": 10,
-                "description": "Maximum number of retries for structured output calls from models",
-            },
-        },
-    )
-    allow_clarification: bool = Field(
-        default=True,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "boolean",
-                "default": True,
-                "description": "Whether to allow the researcher to ask the user clarifying questions before starting research",
-            },
-        },
-    )
-    # --- Final Report Model --------------------------------------------------------------------------
-    final_report_generation_model: str = Field(
-        default=Defaults.FINAL_REPORT_GENERATION_MODEL.value,
+    cover_letter_generation_model_max_tokens: int = max_token_config(10_000)
+
+    max_structured_output_retries: int = max_structured_output_tries_config(3)
+
+    # --- CV Generation Model --------------------------------------------------------------------------
+    cv_generation_model: str = Field(
+        default=Defaults.CV_GENERATION_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": Defaults.FINAL_REPORT_GENERATION_MODEL.value,
-                "description": "Model for writing the final report from all research findings",
+                "default": Defaults.CV_GENERATION_MODEL.value,
+                "description": "Model for generating CV based on job requirements",
             },
         },
     )
-    final_report_generation_model_max_tokens: int = Field(
-        default=10_000,
-        metadata={
-            "x_oap_ui_config": {
-                "type": "number",
-                "default": 10_000,
-                "description": "Maximum output tokens for final report model",
-            },
-        },
-    )
-    # --- MCP Tool Manager Model --------------------------------------------------------------------------
-    mcp_tool_manager_model: str = Field(
-        default=Defaults.MCP_TOOL_MANAGER_MODEL.value,
+    cv_generation_model_max_tokens: int = max_token_config(10_000)
+
+    # --- Evaluator Model --------------------------------------------------------------------------
+    evaluator_model: str = Field(
+        default=Defaults.EVALUATION_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": Defaults.MCP_TOOL_MANAGER_MODEL.value,
-                "description": "Model for managing the MCP tools",
+                "default": Defaults.EVALUATION_MODEL.value,
+                "description": "Evaluates the CV and cover letter based on job requirements",
             },
         },
     )
-    mcp_tool_manager_max_tokens: int = Field(
-        default=10_000,
+    evaluation_max_tokens: int = max_token_config(10_000)
+    evaluator_max_tries: int = max_structured_output_tries_config(3)
+
+    # --- Final Evaluator Model --------------------------------------------------------------------------
+    final_evaluator_model: str = Field(
+        default=Defaults.FINAL_EVALUATION_MODEL.value,
         metadata={
             "x_oap_ui_config": {
-                "type": "number",
-                "default": 10_000,
-                "description": "Maximum output tokens for MCP tool manager model",
+                "type": "text",
+                "default": Defaults.FINAL_EVALUATION_MODEL.value,
+                "description": "Final evaluates the CV and cover letter format and input data",
             },
         },
     )
+    final_evaluation_max_tokens: int = max_token_config(10_000)
+    final_evaluator_max_tries: int = max_structured_output_tries_config(3)
+
+    # --- FILE Generation Model --------------------------------------------------------------------------
+    file_generator_model: str = Field(
+        default=Defaults.FILE_GENERATION_MODEL.value,
+        metadata={
+            "x_oap_ui_config": {
+                "type": "text",
+                "default": Defaults.FILE_GENERATION_MODEL.value,
+                "description": "Generate formatted CV and Cover Letter files",
+            },
+        },
+    )
+    file_generator_max_tokens: int = max_token_config(10_000)
+    file_generator_max_tries: int = max_structured_output_tries_config(3)
 
     @classmethod
     def from_runnable_config(
