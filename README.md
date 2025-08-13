@@ -8,7 +8,7 @@
 
 ## 🚀 Overview
 
-![Architecture Diagram](docs/agent_graph.excalidraw.png)
+![Architecture Diagram](assets/agent_graph.png)
 
 **Key Features:**
 
