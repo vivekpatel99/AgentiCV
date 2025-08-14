@@ -96,7 +96,7 @@ class Configuration(BaseModel):
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": "openai:gpt-4.1",
+                "default": Defaults.DATA_MATCHING_MODEL.value,
                 "description": "Model will compare/match data from the web with CV data",
             },
         },
@@ -144,7 +144,9 @@ class Configuration(BaseModel):
             },
         },
     )
-    cover_letter_generation_model_max_tokens: int = max_token_config(10_000)
+    cover_letter_generation_model_max_tokens: int = max_token_config(
+        10_000
+    )
 
     max_structured_output_retries: int = max_structured_output_tries_config(3)
 

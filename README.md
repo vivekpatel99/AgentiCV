@@ -8,7 +8,7 @@
 
 ## 🚀 Overview
 
-![Architecture Diagram](assets/agent_graph.png)
+![Architecture Diagram](docs/agent_graph.excalidraw.png)
 
 **Key Features:**
 
@@ -41,9 +41,6 @@ You can find more generated project plans in the [`generated_examples/`](./gener
 
 ## 🎨 Project Structure
 
-```
-
-```
 
 ## 🚦 Getting Started
 
