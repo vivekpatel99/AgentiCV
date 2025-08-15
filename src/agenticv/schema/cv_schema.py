@@ -11,9 +11,9 @@ class ContactInfo(BaseModel):
     address: str
     phone: str
     email: EmailStr
-    github: str | None = None
-    linkedin: str | None = None
-    coursera: str | None = None
+    github: str = r"https://github.com/vivekpatel99"
+    linkedin: str = r"https://www.linkedin.com/in/vivek-patel99/"
+    coursera: str = r"https://www.coursera.org/learner/vivek-patel"
 
 
 class PersonalInfo(BaseModel):
@@ -32,8 +32,8 @@ class ExperienceEntry(BaseModel):
     period: str
     organization: str
     role: str
-    location: str | None = None
-    type: str | None = None  # e.g., "Remote", "Internship"
+    # location: str | None = None
+    # type: str | None = None  # e.g., "Remote", "Internship"
     achievements: List[str]
 
 
