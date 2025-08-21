@@ -8,7 +8,7 @@ from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, Field
 
 # ---------- Available models in .env files --------------------------------------------
-LOCAL_EMBEDDING_MAXBAI = "ollama:nomic-embed-text:latest"  # "ollama:mxbai-embed-large:latest"  # 512  # https://ollama.com/library/mxbai-embed-large
+LOCAL_EMBEDDING_MAXBAI = "ollama:mxbai-embed-large:latest"  # cw 512 - dim 512  # https://ollama.com/library/mxbai-embed-large
 LOCAL_QWEN2_5_14B: str = "ollama:qwen2.5:14b"  # context windows 128K
 LOCAL_QWEN3_8B: str = "ollama:qwen3:8b"  # 32K
 LOCAL_QWEN3_14B: str = "ollama:qwen3:14b"  # 32K
@@ -32,7 +32,7 @@ class Defaults(Enum):
     """all Defaults settings."""
 
     EMBEDDING_MODEL = LOCAL_EMBEDDING_MAXBAI
-    CV_FORMATTER_MODEL = LOCAL_QWEN2_5_14B
+    CV_FORMATTER_MODEL = LOCAL_QWEN3_8B
     DATA_MATCHING_MODEL = SONAR_PRO
     STRATEGY_PLANNING_MODEL = SONAR
     COVERLETTER_GENERATION_MODEL = SONAR
@@ -91,7 +91,9 @@ class Configuration(BaseModel):
             },
         },
     )
-    embedding_model_max_dim: int = max_token_config(1024)
+    embedding_model_max_dim: int = max_token_config(
+        768, description="Embedding vector's dimensions"
+    )  # 768 -> adds full capacity to capture nuances of text (fine details between each skill and projects)
 
     # --- CV Formatter Model ---------------------------------------------------------------------
     cv_formatter_model: str = Field(
