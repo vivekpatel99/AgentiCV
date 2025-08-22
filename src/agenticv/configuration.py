@@ -12,6 +12,7 @@ LOCAL_EMBEDDING_MAXBAI = "ollama:mxbai-embed-large:latest"  # cw 512 - dim 512  
 LOCAL_QWEN2_5_14B: str = "ollama:qwen2.5:14b"  # context windows 128K
 LOCAL_QWEN3_8B: str = "ollama:qwen3:8b"  # 32K
 LOCAL_QWEN3_14B: str = "ollama:qwen3:14b"  # 32K
+LOCAL_GPT_OSS: str = "ollama:gpt-oss:20b"  # 128K
 
 GEMINI_2_0_FLASH: str = "google_genai:gemini-2.0-flash"  # 1M
 GPT_4O_MINI: str = "openai:gpt-4o-mini"  # 128K

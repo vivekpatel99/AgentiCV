@@ -68,16 +68,16 @@ class EducationEntry(BaseModel):
     institution: str
     location: str
     specialization: str | None = None
-    thesis_project: str | None = None
-    thesis_details: List[str] | None = None
+    thesis: str | None = None
+    details: List[str] | None = None
 
 
-class Certificate(BaseModel):
+class Certifications(BaseModel):
     """Certificate entry schema."""
 
     name: str
     provider: str
-    certificate_link: str | None = None
+    link: str | None = None
 
 
 class LanguageSkill(BaseModel):
@@ -103,5 +103,5 @@ class CompleteCV(BaseModel):
     key_projects: List[Project]
     ai_skills: SkillCategory
     education: List[EducationEntry]
-    certificates: List[Certificate]
+    certificates: List[Certifications]
     personal_skills: PersonalSkills

@@ -48,6 +48,11 @@ dependencies = [
     "pydantic[email,mypy]>=2.11.7",
     "ddgs>=9.5.2",
     "pypdf>=6.0.0",
+    "langmem>=0.0.29",
+    "langchain-docling>=1.0.0",
+    "langchain-huggingface>=0.3.1",
+    "transformers>=4.55.3",
+    "sentencepiece>=0.2.1",
 ]
 
 
