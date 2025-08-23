@@ -53,6 +53,7 @@ dependencies = [
     "langchain-huggingface>=0.3.1",
     "transformers>=4.55.3",
     "sentencepiece>=0.2.1",
+    "docxpy>=0.8.5",
 ]
 
 
