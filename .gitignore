@@ -211,3 +211,4 @@ xet/*
 *.docx
 token
 stored_tokens
+*.db

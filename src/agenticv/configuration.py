@@ -12,10 +12,10 @@ LOCAL_EMBEDDING_MAXBAI = "ollama:mxbai-embed-large:latest"  # cw 512 - dim 512  
 LOCAL_QWEN2_5_14B: str = "ollama:qwen2.5:14b"  # context windows 128K
 LOCAL_QWEN3_8B: str = "ollama:qwen3:8b"  # 32K
 LOCAL_QWEN3_14B: str = "ollama:qwen3:14b"  # 32K
-LOCAL_GPT_OSS: str = "ollama:gpt-oss:20b"  # 128K
 
 GEMINI_2_0_FLASH: str = "google_genai:gemini-2.0-flash"  # 1M
 GPT_4O_MINI: str = "openai:gpt-4o-mini"  # 128K
+GPT_5_NANO: str = "openai:gpt-5-nano"  # 128K
 SONAR: str = "perplexity:sonar"  # 128K
 SONAR_PRO: str = "perplexity:sonar-pro"  # 200K
 
@@ -33,7 +33,8 @@ class Defaults(Enum):
     """all Defaults settings."""
 
     EMBEDDING_MODEL = LOCAL_EMBEDDING_MAXBAI
-    CV_FORMATTER_MODEL = LOCAL_QWEN3_8B
+    CV_MODEL = LOCAL_QWEN3_8B
+    CV_MANAGER_MODEL = GPT_4O_MINI
     DATA_MATCHING_MODEL = SONAR_PRO
     STRATEGY_PLANNING_MODEL = SONAR
     COVERLETTER_GENERATION_MODEL = SONAR
@@ -52,6 +53,16 @@ class Configuration(BaseModel):
     def max_token_config(
         max_tokens: int, default: int = 10_000, description: str | None = None
     ) -> Any:
+        """Create a max_tokens Field with OAP UI Config metadata.
+
+        Args:
+            max_tokens (int): The maximum number of tokens the model should output.
+            default (int, optional): The default value in the OAP UI. Defaults to 10_000.
+            description (str, optional): The description of the config in the OAP UI. Defaults to "Maximum output tokens for the model".
+
+        Returns:
+            Any: The Field object with the specified config.
+        """
         return Field(
             default=max_tokens,
             metadata={
@@ -67,6 +78,16 @@ class Configuration(BaseModel):
     def max_structured_output_tries_config(
         max_tries: int, default: int = 3, description: str | None = None
     ) -> Any:
+        """Create a max_structured_output_tries Field with OAP UI Config metadata.
+
+        Args:
+            max_tries (int): The maximum number of retries for structured output calls from models.
+            default (int, optional): The default value in the OAP UI. Defaults to 3.
+            description (str, optional): The description of the config in the OAP UI. Defaults to "Maximum number of retries for structured output calls from models".
+
+        Returns:
+            Any: The Field object with the specified config.
+        """
         return Field(
             default=max_tries,
             metadata={
@@ -97,19 +118,29 @@ class Configuration(BaseModel):
     )  # 768 -> adds full capacity to capture nuances of text (fine details between each skill and projects)
 
     # --- CV Formatter Model ---------------------------------------------------------------------
-    cv_formatter_model: str = Field(
-        default=Defaults.CV_FORMATTER_MODEL.value,
+    cv_model: str = Field(
+        default=Defaults.CV_MODEL.value,
         metadata={
             "x_oap_ui_config": {
                 "type": "text",
-                "default": Defaults.CV_FORMATTER_MODEL.value,
+                "default": Defaults.CV_MODEL.value,
                 "description": "Model for fetching information from the web. NOTE: Make sure your Info Fetch Model supports the selected search API.",
             },
         },
     )
-    cv_formatter_model_max_tokens: int = max_token_config(10_000)
-    cv_formatter_model_max_output_retries: int = max_structured_output_tries_config(3)
+    cv_model_max_tokens: int = max_token_config(10_000)
+    cv_model_max_output_retries: int = max_structured_output_tries_config(3)
 
+    cv_manager_model: str = Field(
+        default=Defaults.CV_MANAGER_MODEL.value,
+        metadata={
+            "x_oap_ui_config": {
+                "type": "text",
+                "default": Defaults.CV_MANAGER_MODEL.value,
+                "description": "Model for fetching information from the web. NOTE: Make sure your Info Fetch Model supports the selected search API.",
+            },
+        },
+    )
     # --- Data matching Model --------------------------------------------------------------------------
     data_matching_model: str = Field(
         default=Defaults.DATA_MATCHING_MODEL.value,

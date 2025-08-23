@@ -7,9 +7,7 @@ requires-python = ">=3.13"
 authors = [{ name = "Vivek Patel", email = "vivpatel99@gmail.com" }]
 license = { text = "MIT" }
 dependencies = [
-    "jupyterlab>=4.4.4",
     "langchain",
-    "notebook>=7.4.4",
     "pre-commit>=4.2.0",
     "rootutils>=1.0.7",
     "tavily-python",
@@ -28,7 +26,7 @@ dependencies = [
     "exa-py>=1.8.8",
     "requests>=2.32.3",
     "beautifulsoup4==4.13.3",
-    "pytest",
+    "pandas>=2.3.1",
     "httpx>=0.24.0",
     "markdownify>=0.11.6",
     "rich>=13.0.0",
@@ -40,7 +38,6 @@ dependencies = [
     "langchain-perplexity>=0.1.1",
     "python-box>=7.3.2",
     "loguru>=0.7.3",
-    "mypy>=1.17.0",
     "langchain-mcp-adapters>=0.1.9",
     "langgraph-api>=0.2.3",
     "langgraph-sdk>=0.1.61",
@@ -53,6 +50,7 @@ dependencies = [
     "langchain-huggingface>=0.3.1",
     "transformers>=4.55.3",
     "sentencepiece>=0.2.1",
+    "docxpy>=0.8.5",
 ]
 
 
@@ -73,6 +71,19 @@ lint.select = [
     "T201",
     "UP",
 ]
+# Exclude a variety of files and directories from linting.
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    "*/migrations/*.py",
+    "venv",
+    ".venv",
+    "notebooks/",
+    "*.ipynb",
+]
+
 lint.ignore = [
     "UP006",
     "UP007",
@@ -84,11 +95,15 @@ lint.ignore = [
 ]
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["D", "UP"]
+
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [dependency-groups]
 dev = [
+    "pytest",
+    "notebook>=7.4.4",
+    "jupyterlab>=4.4.4",
     "anyio",
     "codespell>=2.4.1",
     "ipywidgets>=8.1.7",
@@ -96,7 +111,7 @@ dev = [
     "langgraph-cli[inmem]",
     "mdformat>=0.7.22",
     "mypy",
-    "pandas>=2.3.1",
+
     "pre-commit>=4.2.0",
     "pytest",
     "pytest-asyncio>=1.1.0",
