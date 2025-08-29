@@ -12,6 +12,7 @@ LOCAL_EMBEDDING_MAXBAI = "ollama:mxbai-embed-large:latest"  # cw 512 - dim 512  
 LOCAL_QWEN2_5_14B: str = "ollama:qwen2.5:14b"  # context windows 128K
 LOCAL_QWEN3_8B: str = "ollama:qwen3:8b"  # 32K
 LOCAL_QWEN3_14B: str = "ollama:qwen3:14b"  # 32K
+LOCAL_GPT_OSS: str = "ollama:gpt-oss:20b"
 
 GEMINI_2_0_FLASH: str = "google_genai:gemini-2.0-flash"  # 1M
 GPT_4O_MINI: str = "openai:gpt-4o-mini"  # 128K
@@ -32,8 +33,10 @@ class SearchAPI(Enum):
 class Defaults(Enum):
     """all Defaults settings."""
 
+    INPUT_MODEL = LOCAL_QWEN2_5_14B
     EMBEDDING_MODEL = LOCAL_EMBEDDING_MAXBAI
     CV_MODEL = LOCAL_QWEN3_8B
+    JOB_DESCRIPTION_MODEL = LOCAL_GPT_OSS
     CV_MANAGER_MODEL = GPT_4O_MINI
     DATA_MATCHING_MODEL = SONAR_PRO
     STRATEGY_PLANNING_MODEL = SONAR
@@ -102,6 +105,21 @@ class Configuration(BaseModel):
             },
         )
 
+    # --- Data input Model ---------------------------------------------------------------------
+    data_input_model: str = Field(
+        default=Defaults.INPUT_MODEL.value,
+        metadata={
+            "x_oap_ui_config": {
+                "type": "text",
+                "default": Defaults.INPUT_MODEL.value,
+                "description": "Take job description or updated CV information as input. and decide next plan of action",
+            },
+        },
+    )
+
+    data_input_model_max_tokens: int = max_token_config(10_000)
+    data_input_model_max_output_retries: int = max_structured_output_tries_config(3)
+
     # --- Embedding Model ---------------------------------------------------------------------
     embedding_model: str = Field(
         default=Defaults.EMBEDDING_MODEL.value,
@@ -141,6 +159,24 @@ class Configuration(BaseModel):
             },
         },
     )
+
+    # --- Job description Formatter Model ---------------------------------------------------------------------
+    job_description_model_max_tokens: int = max_token_config(10_000)
+    job_description_model_max_output_retries: int = max_structured_output_tries_config(
+        3
+    )
+
+    job_description_model: str = Field(
+        default=Defaults.JOB_DESCRIPTION_MODEL.value,
+        metadata={
+            "x_oap_ui_config": {
+                "type": "text",
+                "default": Defaults.JOB_DESCRIPTION_MODEL.value,
+                "description": "Model for clean up and format job description.",
+            },
+        },
+    )
+
     # --- Data matching Model --------------------------------------------------------------------------
     data_matching_model: str = Field(
         default=Defaults.DATA_MATCHING_MODEL.value,

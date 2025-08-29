@@ -212,3 +212,4 @@ xet/*
 token
 stored_tokens
 *.db
+.langgraph_api

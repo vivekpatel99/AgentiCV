@@ -64,5 +64,6 @@ repos:
     hooks:
       - id: codespell
         args:
-          - --skip=logs/**,data/**,*.ipynb, examples/**
+          - --skip=logs/**,data/**,*.ipynb, examples/**,
           - --ignore-words-list=abc,def,fpr,tpr,roc_auc,auc
+          - --exclude-file=src/agenticv/prompts/job_description1.md,src/agenticv/prompts/job_description2.md,src/agenticv/schema/cv_schema.json

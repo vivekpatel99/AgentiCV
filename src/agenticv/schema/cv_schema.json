@@ -1,0 +1,271 @@
+[
+    {
+        "namespace": [
+            "users",
+            "1",
+            "cv_data"
+        ],
+        "key": "12a7537b-17b3-4780-9d2b-efeb17ad3188",
+        "value": {
+            "kind": "CompleteCV",
+            "content": {
+                "personal_info": {
+                    "name": "Vivek Patel",
+                    "contact": {
+                        "address": "4020 Linz",
+                        "phone": "+43-670-2067-739",
+                        "email": "Vivpatel99@gmail.com",
+                        "github": "https://github.com/vivekpatel99",
+                        "linkedin": "https://www.linkedin.com/in/vivek-patel99/",
+                        "coursera": "https://www.coursera.org/learner/vivek-patel"
+                    },
+                    "sex": "Male",
+                    "dob": "09th December 1992",
+                    "nationality": "Indian"
+                },
+                "objective": "AI Engineer specializing in Computer Vision seeking full-time opportunities in Austria. Proven track record optimizing real-time AI vision systems and deploying edge AI models. Specialized in CUDA acceleration, ONNX optimization, and production ML pipelines. Eager to apply transferable computer vision expertise to new industries beyond automotive.",
+                "experience": [
+                    {
+                        "period": "Jul.2025 - Present",
+                        "organization": "ProxMaq Foundation, Andhra Pradesh, India",
+                        "role": "Volunteer - Computer Vision Engineer (Remote)",
+                        "achievements": [
+                            "Built AI-powered navigation assistant improving mobility for visually impaired users."
+                        ]
+                    },
+                    {
+                        "period": "Jul.2023 - May 2025",
+                        "organization": "MAGNA International (R&D Advanced Engineering), St. Valentin",
+                        "role": "Software Engineer",
+                        "achievements": [
+                            "Optimized real-time image stitching algorithms using CUDA and OpenCV, improving processing speed from 37s to 2.5s.",
+                            "Engineered and deployed vision pipelines for autonomous systems using Python and GStreamer.",
+                            "Developed (PyTorch), benchmarked, and optimized ONNX-based AI models on hardware accelerators (NVIDIA, Hailo, SiMa AI)."
+                        ]
+                    },
+                    {
+                        "period": "Nov.2019 \u2013 Jun.2023",
+                        "organization": "MAGNA Powertrain GmbH & Co KG, Traiskirchen",
+                        "role": "Software Test Engineer",
+                        "achievements": [
+                            "Conducted unit testing using MATLAB/Simulink.",
+                            "Automated tests using MATLAB and Jenkins.",
+                            "Developed testing frameworks with MATLAB script.",
+                            "Performed integration testing with Python."
+                        ]
+                    },
+                    {
+                        "period": "Mar.2019 \u2013 Jul.2019",
+                        "organization": "Ottronic Regeltechnik GmbH, Fohnsdorf",
+                        "role": "Software Engineer (Internship)",
+                        "achievements": [
+                            "Tasks automation using Python."
+                        ]
+                    },
+                    {
+                        "period": "Sept.2017 \u2013 Feb.2019",
+                        "organization": "Infineon Technologies, Graz",
+                        "role": "Test and Development Engineer (Internship)",
+                        "achievements": [
+                            "Developed software to automate tasks using Python and VBA.",
+                            "Supported TE for testing."
+                        ]
+                    }
+                ],
+                "key_projects": [
+                    {
+                        "name": "Football Players Tracking System",
+                        "description": "Real-time YOLO-based multi-object tracking for sports analytics.",
+                        "technologies": [
+                            "Python",
+                            "OpenCV",
+                            "PyTorch",
+                            "Docker"
+                        ],
+                        "details": [
+                            "GitHub Link: https://github.com/vivekpatel99/football-players-tracking-yolo"
+                        ]
+                    },
+                    {
+                        "name": "AI Project Planning Agent",
+                        "description": "LangGraph multi-agent system for automated project decomposition.",
+                        "technologies": [
+                            "Python",
+                            "LLM APIs (OpenAI, Google GenAI, Ollama)"
+                        ],
+                        "details": [
+                            "GitHub Link: https://github.com/vivekpatel99/project-planning-genie"
+                        ]
+                    },
+                    {
+                        "name": "Medical Image Segmentation",
+                        "description": "VGG-FCN implementation for breast cancer detection.",
+                        "technologies": [
+                            "PyTorch Lightning",
+                            "Hydra",
+                            "GitHub Actions"
+                        ],
+                        "details": [
+                            "GitHub Link: https://github.com/vivekpatel99/breast-cancer-segmentation-vgg-fcn-pytorch"
+                        ]
+                    }
+                ],
+                "ai_skills": {
+                    "deep_learning_frameworks": [
+                        "PyTorch (PyTorch Lightning)",
+                        "TensorFlow",
+                        "Keras"
+                    ],
+                    "computer_vision_tools": [
+                        "OpenCV",
+                        "YOLO",
+                        "CuPy",
+                        "GStreamer"
+                    ],
+                    "programming_languages": [
+                        "Python",
+                        "MATLAB/Simulink",
+                        "C",
+                        "C++"
+                    ],
+                    "machine_learning_libraries": [
+                        "Scikit-learn (cuML)",
+                        "Pandas",
+                        "Numpy"
+                    ],
+                    "agents_development": [
+                        "LangChain (Agent Development, RAG Systems)",
+                        "Hugging Face"
+                    ],
+                    "ai_deployment": [
+                        "NVIDIA TensorRT",
+                        "AI hardware accelerators (NVIDIA,Hailo,SiMa AI)"
+                    ],
+                    "mlops_aiops": [
+                        "MLflow",
+                        "DVC",
+                        "GitHub Actions",
+                        "Docker",
+                        "Kubernetes",
+                        "AWS",
+                        "Jenkins"
+                    ],
+                    "other_tools": [
+                        "Git/GitHub",
+                        "Hydra",
+                        "FastAPI",
+                        "Streamlit",
+                        "SQL",
+                        "Postgres"
+                    ],
+                    "operating_systems": [
+                        "Windows",
+                        "Linux"
+                    ]
+                },
+                "education": [
+                    {
+                        "period": "Sept.2016 \u2013 Sept.2019",
+                        "degree": "Master\u2019s in Advanced Electronics",
+                        "institution": "FH Joanneum",
+                        "location": "Graz, Austria",
+                        "specialization": "Automotive Electronics",
+                        "thesis": "Closed loop Object Tracking based on Image Recognition",
+                        "details": [
+                            "Created object tracking and recognition algorithms using Python, deployed on ZYNQ ZYBO-7000 with Debian Linux.",
+                            "Integrated motion detection, face recognition, and object tracking features into a 6 DOF robotic arm."
+                        ]
+                    },
+                    {
+                        "period": "Aug. 2011 \u2013 Jan. 2015",
+                        "degree": "Bachelor of Technology in Instrumentation and Control",
+                        "institution": "Nirma University of Technology",
+                        "location": "Gujarat, India",
+                        "specialization": null,
+                        "thesis": null,
+                        "details": [
+                            "Bachelor Project: Object Follower Robot Vision Based"
+                        ]
+                    },
+                    {
+                        "period": "Sept. 2008 \u2013 Feb. 2012",
+                        "degree": "Diploma in Instrumentation and Control",
+                        "institution": "A.V Parekh Technical Institute",
+                        "location": "Gujarat, India",
+                        "specialization": null,
+                        "thesis": null,
+                        "details": null
+                    }
+                ],
+                "certificates": [
+                    {
+                        "name": "AI for Medicine Specialization",
+                        "provider": "Coursera",
+                        "link": "https://www.coursera.org/account/accomplishments/specialization/Q232SNL630KL"
+                    },
+                    {
+                        "name": "Advanced Computer Vision with TensorFlow",
+                        "provider": "Coursera",
+                        "link": "https://www.coursera.org/account/accomplishments/verify/JYKODHDV5B5Y"
+                    },
+                    {
+                        "name": "TensorFlow Developer Professional Certificate",
+                        "provider": "Coursera",
+                        "link": "https://www.coursera.org/account/accomplishments/specialization/9QU8OD15EXE4"
+                    },
+                    {
+                        "name": "Natural Language Processing in TensorFlow",
+                        "provider": "Coursera",
+                        "link": "https://www.coursera.org/account/accomplishments/verify/6SYK8RIL4JL2"
+                    },
+                    {
+                        "name": "Sequences, Time Series and Prediction",
+                        "provider": "Coursera",
+                        "link": "https://www.coursera.org/account/accomplishments/verify/FQR7GR3S0X8L"
+                    },
+                    {
+                        "name": "Deep Learning with PyTorch: Zero to GANs",
+                        "provider": "Jovian",
+                        "link": "https://jovian.com/certificate/MFQTOOJYHE"
+                    },
+                    {
+                        "name": "Machine Learning with Python: Zero to GBMs",
+                        "provider": "Jovian",
+                        "link": "https://jovian.ai/certificate/MFQTOOJUHE"
+                    },
+                    {
+                        "name": "PyTorch Developer Professional Certificate",
+                        "provider": "Coursera",
+                        "link": "https://www.coursera.org/account/accomplishments/certificate/..."
+                    }
+                ],
+                "personal_skills": {
+                    "languages": [
+                        {
+                            "language": "Gujarati",
+                            "proficiency": "Fluent"
+                        },
+                        {
+                            "language": "Hindi",
+                            "proficiency": "Fluent"
+                        },
+                        {
+                            "language": "English",
+                            "proficiency": "Fluent"
+                        },
+                        {
+                            "language": "German",
+                            "proficiency": "Intermediate B1"
+                        }
+                    ],
+                    "other_skills": [
+                        "Quick Learner",
+                        "Problem Solving",
+                        "Teamwork",
+                        "Flexible"
+                    ]
+                }
+            }
+        }
+    }
+]
